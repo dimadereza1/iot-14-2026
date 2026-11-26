@@ -2,7 +2,7 @@ class Student():
     def __init__(self, full_name, student_id, grades=None):
         self._full_name = full_name
         self._student_id = student_id
-        self._grades = grades if grades is not None else []
+        self._grades = list(grades) if grades is not None else []
 
     def __del__(self):
 
@@ -80,28 +80,28 @@ class Group:
         print("-" * 35)
 
 
+if __name__ == 'main':
 
 
+    student1 = Student("Коваленко Максим", "KV-31", [85, 90, 92, 88])
+    student2 = Student("Петренко Ірина", "KV-32", [95, 96, 92, 98])
+    student3 = Student("Сидоренко Олег", "KV-33", [70, 75, 80, 78])
 
-student1 = Student("Коваленко Максим", "KV-31", [85, 90, 92, 88])
-student2 = Student("Петренко Ірина", "KV-32", [95, 96, 92, 98])
-student3 = Student("Сидоренко Олег", "KV-33", [70, 75, 80, 78])
-
-group = Group("ІКТ-11")
-
-
-group.add_student(student1)
-group.add_student(student2)
-group.add_student(student3)
+    group = Group("ІКТ-11")
 
 
-group.display_rating()
-
-student3.add_grade(85)
-print(f"\nОновлено оцінки для {student3.get_full_name()}. Новий середній бал: {student3.calculate_average_grade():.2f}")
-
-
-group.remove_student("KV-33")
+    group.add_student(student1)
+    group.add_student(student2)
+    group.add_student(student3)
 
 
-group.display_rating()
+    group.display_rating()
+
+    student3.add_grade(85)
+    print(f"\nОновлено оцінки для {student3.get_full_name()}. Новий середній бал: {student3.calculate_average_grade():.2f}")
+
+
+    group.remove_student("KV-33")
+
+
+    group.display_rating()
