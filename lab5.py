@@ -22,7 +22,7 @@ class Student():
         self._student_id = student_id
 
     def get_grades(self):
-        return self._grades
+        return self._grades.copy()
 
     def add_grade(self, grade):
         self._grades.append(grade)
